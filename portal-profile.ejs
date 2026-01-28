@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - iqstreem</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">📡 iqstreem Customer Portal</div>
+            <div class="nav-links">
+                <a href="/portal/logout" class="btn btn-small">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="profile-page">
+            <div class="profile-header">
+                <h1>Welcome, <%= customer.firstName %> <%= customer.lastName %>!</h1>
+                <p class="subtitle">Account Number: <%= customer.accountNumber %></p>
+            </div>
+
+            <div class="profile-card-gradient">
+                <div class="profile-grid">
+                    <div class="profile-item">
+                        <label>Account Number</label>
+                        <div class="value"><%= customer.accountNumber %></div>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Email Address</label>
+                        <div class="value"><%= customer.email %></div>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Phone Number</label>
+                        <div class="value"><%= customer.phone %></div>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Service Address</label>
+                        <div class="value"><%= customer.address %>, <%= customer.city %> <%= customer.zip %></div>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Service Plan</label>
+                        <div class="value"><%= customer.servicePlan %></div>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Installation Date</label>
+                        <div class="value"><%= new Date(customer.installDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></div>
+                    </div>
+                </div>
+
+                <div class="billing-info">
+                    <div class="billing-card">
+                        <label>Monthly Bill Amount</label>
+                        <div class="amount">$<%= customer.monthlyCharge.toFixed(2) %></div>
+                        <p class="billing-note">Billed monthly on the <%= new Date(customer.installDate).getDate() %><%= getDaySuffix(new Date(customer.installDate).getDate()) %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getDaySuffix(day) {
+            if (day >= 11 && day <= 13) return 'th';
+            switch (day % 10) {
+                case 1: return 'st';
+                case 2: return 'nd';
+                case 3: return 'rd';
+                default: return 'th';
+            }
+        }
+
+        // Display billing day with suffix
+        const installDate = new Date('<%= customer.installDate %>');
+        const day = installDate.getDate();
+        const suffix = getDaySuffix(day);
+        const noteElement = document.querySelector('.billing-note');
+        noteElement.textContent = `Billed monthly on the ${day}${suffix}`;
+    </script>
+</body>
+</html>
